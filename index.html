@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon guesser</title>
+<meta name="description" content="Look at a close-up of the Moon, drop a pin on the map, and see how far off you are.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section id="start">
+  <h1>Moon guesser</h1>
+  <p>You see a close-up of a spot on the Moon. Drop a pin where you think it is. You get five rounds. The score drops with the distance on the Moon's surface.</p>
+  <form id="modes">
+    <fieldset>
+      <legend>Choose a map</legend>
+      <label class="mode"><input type="radio" name="mode" value="whole" checked>Whole Moon: near side and far side</label>
+      <label class="mode"><input type="radio" name="mode" value="near">Near side only: the half that faces Earth</label>
+      <label class="mode"><input type="radio" name="mode" value="famous">Famous sites: landing sites, named craters, seas and valleys</label>
+    </fieldset>
+    <div class="row">
+      <button type="button" id="daily" class="go">Play today's game</button>
+      <button type="button" id="practice">Play a random game</button>
+    </div>
+  </form>
+  <p id="dailynote" class="dim small"></p>
+  <p>Tips: the near side has dark seas. The far side has almost none. Long rays and big bright craters are young. A tap on the picture makes it larger.</p>
+</section>
+
+<section id="play" hidden>
+  <div id="bar">
+    <strong id="roundlabel">Round 1 of 5</strong>
+    <span id="modelabel" class="dim"></span>
+    <span id="scorelabel" class="dim">0 points</span>
+  </div>
+  <div id="grid">
+    <div>
+      <div id="shot" title="Tap to enlarge"><img id="photo" alt="Close-up of the Moon's surface. Find where it is on the map." width="640" height="640"><span id="scale"></span></div>
+      <p class="dim small">North is up. Sunlight comes from the side that is bright.</p>
+    </div>
+    <div>
+      <div id="mapbox">
+        <canvas id="map"></canvas>
+        <div id="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
+      </div>
+      <div id="under">
+        <div class="row">
+          <button type="button" id="guess" class="go" disabled>Tap the map to place a pin</button>
+          <button type="button" id="next" hidden>Next round</button>
+        </div>
+        <div id="result" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="done" hidden>
+  <h1>Results</h1>
+  <p id="donehead" class="dim"></p>
+  <div id="total"></div>
+  <table id="rows"><thead><tr><th>#</th><th>Place</th><th class="n">Off by</th><th class="n">Points</th></tr></thead><tbody></tbody></table>
+  <pre id="share"></pre>
+  <div class="row">
+    <button type="button" id="copy" class="go">Copy result</button>
+    <button type="button" id="again">Play again</button>
+  </div>
+  <p id="copied" class="dim small" aria-live="polite"></p>
+</section>
+
+<footer>
+  <p>Pictures: Lunar Reconnaissance Orbiter Camera (LROC) wide-angle global mosaic, NASA, Goddard Space Flight Center and Arizona State University. Public domain. Tiles from NASA Moon Trek. Place names: Gazetteer of Planetary Nomenclature, International Astronomical Union and USGS Astrogeology Science Center. Distances use a sphere with a radius of 1,737.4 km.</p>
+  <p>Free to copy under the Viral Public License. The pictures and the build script are in the <a href="https://github.com/myceliation/moon-guesser">repository</a>.</p>
+</footer>
+</main>
+<div id="big" hidden><img alt="Enlarged close-up of the Moon"></div>
+<script src="data/spots.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

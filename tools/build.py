@@ -42,7 +42,7 @@ def fetch(url, path):
         path.parent.mkdir(parents=True, exist_ok=True)
         for attempt in range(5):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "moon-guesser-build"})
+                req = urllib.request.Request(url, headers={"User-Agent": "moonguessr-build"})
                 with urllib.request.urlopen(req, timeout=60) as r:
                     data = r.read()
                 tmp = path.with_suffix(".part")

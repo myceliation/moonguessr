@@ -2,7 +2,7 @@
 cd /d "%~dp0"
 if not exist .git (
   git init -b main
-  git remote add origin https://github.com/myceliation/moon-guesser.git
+  git remote add origin https://github.com/myceliation/moonguessr.git
 )
 git add -A
 git commit -m "Update Moon guesser"

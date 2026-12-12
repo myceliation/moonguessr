@@ -2,7 +2,7 @@
 
 A guessing game for the lunar surface. Each round shows a close-up of a spot on the Moon. Drop a pin on a map of the whole Moon. The score depends on the distance along the surface, measured on a sphere with a radius of 1,737.4 km.
 
-Play: https://myceliation.github.io/moon-guesser/
+Play: https://myceliation.github.io/moonguessr/
 
 - Five rounds a game. The daily game uses the same five places for everyone on the same date. A random game picks new places.
 - Three maps: whole Moon, near side only, and famous sites (Apollo, Luna, Chang'e and other landing sites, plus named craters, seas and valleys).
